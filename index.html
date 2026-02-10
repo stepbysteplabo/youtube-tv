@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube TV</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="input-screen">
+    <h1>YouTube TV</h1>
+    <textarea id="url-input" placeholder="YouTube URLを1行に1つずつ入力..." rows="10"></textarea>
+    <button id="start-btn">再生</button>
+  </div>
+
+  <div id="tv-screen">
+    <canvas id="static-noise"></canvas>
+    <div id="player"></div>
+    <div id="channel-info">1 / 1</div>
+    <div id="controls">
+      <button id="prev-btn">&#x23EE;</button>
+      <button id="play-pause-btn">&#x23F8;</button>
+      <button id="next-btn">&#x23ED;</button>
+    </div>
+  </div>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="app.js"></script>
+</body>
+</html>
