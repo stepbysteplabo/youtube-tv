@@ -5,6 +5,7 @@ let currentIndex = 0;
 let controlsTimer;
 let isPlaying = false;
 let noiseAnimationId;
+let repeatMode = 'off'; // 'off' | 'all' | 'one'
 
 // --- 1. URL Parse ---
 function extractVideoId(url) {
@@ -65,7 +66,16 @@ function onPlayerReady() {
 
 function onPlayerStateChange(event) {
   if (event.data === YT.PlayerState.ENDED) {
-    playNext();
+    if (repeatMode === 'one') {
+      playVideo(currentIndex);
+    } else if (repeatMode === 'all') {
+      playNext();
+    } else {
+      // off: stop at the end of playlist
+      if (currentIndex < playlist.length - 1) {
+        playVideo(currentIndex + 1);
+      }
+    }
   }
   if (event.data === YT.PlayerState.PLAYING) {
     isPlaying = true;
@@ -118,6 +128,35 @@ function updateChannelInfo() {
 function updatePlayPauseButton() {
   const btn = document.getElementById('play-pause-btn');
   btn.innerHTML = isPlaying ? '&#x23F8;' : '&#x25B6;';
+}
+
+function cycleRepeatMode() {
+  if (repeatMode === 'off') {
+    repeatMode = 'all';
+  } else if (repeatMode === 'all') {
+    repeatMode = 'one';
+  } else {
+    repeatMode = 'off';
+  }
+  updateRepeatButton();
+}
+
+function updateRepeatButton() {
+  var btn = document.getElementById('repeat-btn');
+  if (repeatMode === 'off') {
+    btn.innerHTML = '&#x1F501;';
+    btn.title = 'リピート: OFF';
+    btn.classList.remove('repeat-active', 'repeat-one');
+  } else if (repeatMode === 'all') {
+    btn.innerHTML = '&#x1F501;';
+    btn.title = 'リピート: 全曲';
+    btn.classList.add('repeat-active');
+    btn.classList.remove('repeat-one');
+  } else {
+    btn.innerHTML = '&#x1F502;';
+    btn.title = 'リピート: 1曲';
+    btn.classList.add('repeat-active', 'repeat-one');
+  }
 }
 
 function showControls() {
@@ -174,6 +213,7 @@ document.addEventListener('DOMContentLoaded', function () {
   document.getElementById('next-btn').addEventListener('click', playNext);
   document.getElementById('prev-btn').addEventListener('click', playPrev);
   document.getElementById('play-pause-btn').addEventListener('click', togglePlayPause);
+  document.getElementById('repeat-btn').addEventListener('click', cycleRepeatMode);
 
   document.getElementById('tv-screen').addEventListener('mousemove', showControls);
 
